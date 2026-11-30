@@ -1,0 +1,275 @@
+{
+  "format": 1,
+  "migrations": [
+    {
+      "version": 1,
+      "name": "foundation",
+      "file": "0001_foundation.sql",
+      "sha256": "b3502f42a7d055b7bd3bd3f4f9656e09851c3267832b3999f9831aaa1fdcd23b",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 2,
+      "name": "reconciliation",
+      "file": "0002_reconciliation.sql",
+      "sha256": "a3923c8168951cc6538397b01712fedf65157253a3eff89194b4179588c8855f",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 3,
+      "name": "compatibility",
+      "file": "0003_compatibility.sql",
+      "sha256": "819b2beaacb34d912df1cc6c11ac6bd37e94ef8762a72e0d8979f8e75b0f0106",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 4,
+      "name": "character_operations",
+      "file": "0004_character_operations.sql",
+      "sha256": "9550ec24bd62108a69928dbabe95fe58e3cf51707645e61aef69874b66646813",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 5,
+      "name": "durable_character_create",
+      "file": "0005_durable_character_create.sql",
+      "sha256": "7e977442fd8ac1ad8a88fe1d61ab2107d7ac520c8f74bdb243dd7a46695737d5",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 6,
+      "name": "orphan_character_create",
+      "file": "0006_orphan_character_create.sql",
+      "sha256": "c0c5c45cccd153dd08a5e0b821c77d864614d4c97d13163cdddb7214f5e046bf",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 7,
+      "name": "recovery_diagnostics",
+      "file": "0007_recovery_diagnostics.sql",
+      "sha256": "2828281097906726328fbf7ff0270c339e10dbf0809672f609c1959b24bfebe7",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 8,
+      "name": "character_history_snapshots",
+      "file": "0008_character_history_snapshots.sql",
+      "sha256": "0d1da07049daff93d4a3425425bf81a9e31f2ead39aa16887b581a5bc7d99050",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 9,
+      "name": "character_retention",
+      "file": "0009_character_retention.sql",
+      "sha256": "c081cca2ba9400abcf25d7af249de7440edd6783789cba487bb6858019ca3515",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 10,
+      "name": "character_restore",
+      "file": "0010_character_restore.sql",
+      "sha256": "d38866a70276886dd67dbea2be9dd52947f228147c09e6e54c1c91e444b286ba",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 11,
+      "name": "character_lifecycle",
+      "file": "0011_character_lifecycle.sql",
+      "sha256": "eb957b4f2e4bd759575178a34c44cfae209b6f1f19eff057e1a5110555ecc4b8",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 12,
+      "name": "operator_security",
+      "file": "0012_operator_security.sql",
+      "sha256": "537ce9fa0d6c8fb28b1bf4e9df3cda7a56b6bb0f98042e188f70ddab044e0c34",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback only the current failed transaction; committed changes require reviewed forward-fix or external restore plan."
+    },
+    {
+      "version": 13,
+      "name": "module_schema_evolution",
+      "file": "0013_module_schema_evolution.sql",
+      "sha256": "976fb2f022d84e2c26651959c31a02a40fc607cf84f72bdf1c8f4207db45ee95",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. Keep original snapshots and forward-fix an applied migration."
+    },
+    {
+      "version": 14,
+      "name": "legacy_character_preflight",
+      "file": "0014_legacy_character_preflight.sql",
+      "sha256": "bb5c1c6d15758fa5ceec2878b792381c98f6f3c07a30cca604b5238e23a203d4",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction or forward-fix the read-only API."
+    },
+    {
+      "version": 15,
+      "name": "module_migration_approval",
+      "file": "0015_module_migration_approval.sql",
+      "sha256": "29a3deb36540b6f281d9ee17a42b10cb8c97d94876b8db2a3d3a6385b1383c63",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. Forward-fix the review and approval interfaces without altering character data."
+    },
+    {
+      "version": 16,
+      "name": "atomic_module_migration",
+      "file": "0016_atomic_module_migration.sql",
+      "sha256": "65a20dcd9323012cfb86187e5062970bc6179d7f56c53e3d7e167371ada0cbcb",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback a failed schema transaction. Retain reserved journal and receipts and forward-fix applied schema."
+    },
+    {
+      "version": 17,
+      "name": "orphan_save_reconciliation",
+      "file": "0017_orphan_save_reconciliation.sql",
+      "sha256": "f9033f324bce8907284bd64b0233f393aaa0fea0484e3b7b46e62eb354adc1fa",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, retain ABORTED envelopes and UUID reservations and forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 18,
+      "name": "runtime_liveness",
+      "file": "0018_runtime_liveness.sql",
+      "sha256": "9e09ccd0f5047d01f15c35a540288ebd0ef664ddf7e15f27c1d5ca836e07de45",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, keep LIVENESS_LOST evidence and closed runtimes; forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 19,
+      "name": "save_completion",
+      "file": "0019_save_completion.sql",
+      "sha256": "249fe93c41255fa4d32c8433fd1531ea02acd3e8f3029ab60285b4e9a6f1a79a",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, keep RESOLVED SAVE envelopes; forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 20,
+      "name": "registration",
+      "file": "0020_registration.sql",
+      "sha256": "c1b354fea53426f981cfd1c15c785be6986dec6c6e0c55a9d439ae8be67761ff",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, keep registration rows and audit; forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 21,
+      "name": "character_list",
+      "file": "0021_character_list.sql",
+      "sha256": "51ae0f06660b5a06e83acbf18a3bd1d0cda436cd9148ffab6eaa78f5058b5c2e",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. The function is read-only; forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 22,
+      "name": "character_document",
+      "file": "0022_character_document.sql",
+      "sha256": "4fa7ba786ea4921e14e630b829fdc9483ae9eb74330eec2f46caef84ae4714a8",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, keep documents in module, history and bundles; forward-fix or restore a verified isolated copy."
+    },
+    {
+      "version": 23,
+      "name": "operations_recovery",
+      "file": "0023_operations_recovery.sql",
+      "sha256": "b78ae16d9b0abd8f83f02bfc3098a7f4fa27c7e5e803993b8af39273247e41b6",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, drop or replace the four functions; no data is changed by the migration itself."
+    },
+    {
+      "version": 24,
+      "name": "retention_baseline",
+      "file": "0024_retention_baseline.sql",
+      "sha256": "be3be5f2cbc0c82c5756590e589446a7543d5213b77d3f41e5d7380bcafebde5",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, forward-fix retention_v1; the migration deletes nothing itself."
+    },
+    {
+      "version": 25,
+      "name": "migration_intent_expiry",
+      "file": "0025_migration_intent_expiry.sql",
+      "sha256": "7dee067c5f25651e3eb28c6b23db07984d6a2963360a2f2eb17f83dda8a5d5e9",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, forward-fix abort_orphan_save_v1; the migration changes no data."
+    },
+    {
+      "version": 26,
+      "name": "deployment_profile",
+      "file": "0026_deployment_profile.sql",
+      "sha256": "3ddcd2a5d05da811eb980bae8e88a5fb9a4e37daf0ea26aa1bf3305b665a6ef1",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, forward-fix; the profile row is OWNER-only and changes no character data."
+    },
+    {
+      "version": 27,
+      "name": "character_slots",
+      "file": "0027_character_slots.sql",
+      "sha256": "9b88597c8a90e3af85f1e3725b8239ef0c3351dcda78bb865df29a92bb7e457a",
+      "api": 1,
+      "transactional": true,
+      "risk": "schema",
+      "recovery_plan": "Rollback the failed transaction. After commit, forward-fix; deletes are soft (lifecycle) and audited, restore_character_v1 reverses them."
+    }
+  ]
+}

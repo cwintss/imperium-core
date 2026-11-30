@@ -1,0 +1,37 @@
+# Local configuration and secrets
+Config.toml
+src/imperium-core/Server/config.json
+.env
+.env.*
+*.pgpass
+*pgpass.conf
+secrets/
+*.pem
+*.key
+# Private development instructions and records
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/
+/memory/
+/reports/
+/work/
+# Generated output and local installations
+__pycache__/
+*.py[cod]
+.venv/
+.logs/
+logs/
+*.log
+dist/
+artifacts/
+pgdata/
+backups/
+*.zip
+*.exe
+*.dll
+*.so
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

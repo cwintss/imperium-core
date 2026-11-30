@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Core checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, MIT
+        with:
+          persist-credentials: false
+      - name: Install Lua 5.4
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - name: Run offline checks
+        run: python3 -B tools/test.py --lua lua5.4 --luac luac5.4
+      - name: Verify release files
+        run: python3 -B tools/release.py verify

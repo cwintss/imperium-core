@@ -1,0 +1,18 @@
+{
+  "name": "imperium-core",
+  "title": "IMPERIUM CORE",
+  "type": "script",
+  "version": "0.1.0-alpha.1",
+  "summary": "Free modular roleplay framework for Nanos World. Experimental alpha.",
+  "license": "MPL-2.0",
+  "distribution": "free",
+  "language": "en",
+  "source": "https://github.com/cwintss/imperium-core",
+  "tags": [
+    "roleplay",
+    "framework",
+    "lua",
+    "open-source"
+  ],
+  "description": "Experimental server-side framework with lifecycle, sessions, modules, remote validation and optional PostgreSQL persistence. Fresh installs only; no game content or enabled modules. Includes AI-assisted code and documentation reviewed during release preparation. Optional persistence connects to loopback PostgreSQL. Runtime audit logs can contain account IDs and IP addresses; operators control access and retention. Free under MPL-2.0. Not an official Nanos World product."
+}

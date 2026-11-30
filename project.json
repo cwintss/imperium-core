@@ -1,0 +1,9 @@
+{
+  "name": "imperium-core",
+  "title": "IMPERIUM CORE",
+  "version": "0.1.0-alpha.1",
+  "license": "MPL-2.0",
+  "description": "A free and open-source modular roleplay framework for Nanos World, licensed under the Mozilla Public License 2.0.",
+  "repository": "https://github.com/cwintss/imperium-core",
+  "maturity": "alpha"
+}

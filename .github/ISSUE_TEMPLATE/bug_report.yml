@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible problem using synthetic data
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post vulnerabilities, credentials, player data or private logs here. Read SECURITY.md."
+  - type: input
+    id: version
+    attributes:
+      label: Core and Nanos World versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction and environment
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

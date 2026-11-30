@@ -1,0 +1,693 @@
+{
+  "format": 1,
+  "project": "imperium-core",
+  "version": "0.1.0-alpha.1",
+  "license": "MPL-2.0",
+  "excludes": [
+    "release-manifest.json",
+    "SHA256SUMS",
+    ".git/"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 159,
+      "sha256": "86a3b17973a964fc5848efc1f78c11c64f6f664f07f9416a5d0232e20494caf5"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "bytes": 653,
+      "sha256": "314a562cedfbb0db66ab7c290e81344c1c9421599c08674deae3e694b7d6c3f1"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "bytes": 27,
+      "sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "bytes": 314,
+      "sha256": "ac6411c094a5f8acb88b0daac1b3cce46484cc554b50dd28eaa6d50abbfe4c74"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "bytes": 342,
+      "sha256": "56bff23c892568d84ead4154c722556347950f1c832a822492558a83d3a3d9da"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 605,
+      "sha256": "33345552b3c72f41dddfbc37d0e3d8508d248e5c7da10f25a6289f397ce0cc39"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 434,
+      "sha256": "9408e0455b62cd96caa203f601c5f472f13f1c4f5fad7a7ac73c86012c1cc07b"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 567,
+      "sha256": "30d410cc12ccc12aa7eeaef961eb09a37be1b3a9cf16668ee5b061b438c962d4"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "bytes": 734,
+      "sha256": "bd21185dee877a7083d09801ae70784fa123ce04eebf9db92998b7f054cdb2b9"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1277,
+      "sha256": "964b75b5cd91d8df946429e299944401e1ed65d754833ce8478ab072426dc60c"
+    },
+    {
+      "path": "database/catalog.sql",
+      "bytes": 3873,
+      "sha256": "986193ed3811e342d435876f2f6ec14626261f09c6cd30274662535816bf9229"
+    },
+    {
+      "path": "database/libpq_connection.py",
+      "bytes": 2943,
+      "sha256": "dc3d7a88f1176952e80f12d49d5c162bf610b5b8e7bf72ecdb984761cfb2bc60"
+    },
+    {
+      "path": "database/migrate_cli.py",
+      "bytes": 1932,
+      "sha256": "e3ca6e059adc4f3d73f82aa4ecf8176803076ab4e66227ed4786befbab47fd56"
+    },
+    {
+      "path": "database/migration.py",
+      "bytes": 18270,
+      "sha256": "1bcd02b040570176bb012e2ca227836af28f5bc09879dac8d4e7336fa139d28e"
+    },
+    {
+      "path": "database/migrations/0001_foundation.sql",
+      "bytes": 33042,
+      "sha256": "b3502f42a7d055b7bd3bd3f4f9656e09851c3267832b3999f9831aaa1fdcd23b"
+    },
+    {
+      "path": "database/migrations/0002_reconciliation.sql",
+      "bytes": 8426,
+      "sha256": "a3923c8168951cc6538397b01712fedf65157253a3eff89194b4179588c8855f"
+    },
+    {
+      "path": "database/migrations/0003_compatibility.sql",
+      "bytes": 1341,
+      "sha256": "819b2beaacb34d912df1cc6c11ac6bd37e94ef8762a72e0d8979f8e75b0f0106"
+    },
+    {
+      "path": "database/migrations/0004_character_operations.sql",
+      "bytes": 8059,
+      "sha256": "9550ec24bd62108a69928dbabe95fe58e3cf51707645e61aef69874b66646813"
+    },
+    {
+      "path": "database/migrations/0005_durable_character_create.sql",
+      "bytes": 10726,
+      "sha256": "7e977442fd8ac1ad8a88fe1d61ab2107d7ac520c8f74bdb243dd7a46695737d5"
+    },
+    {
+      "path": "database/migrations/0006_orphan_character_create.sql",
+      "bytes": 12051,
+      "sha256": "c0c5c45cccd153dd08a5e0b821c77d864614d4c97d13163cdddb7214f5e046bf"
+    },
+    {
+      "path": "database/migrations/0007_recovery_diagnostics.sql",
+      "bytes": 11853,
+      "sha256": "2828281097906726328fbf7ff0270c339e10dbf0809672f609c1959b24bfebe7"
+    },
+    {
+      "path": "database/migrations/0008_character_history_snapshots.sql",
+      "bytes": 7855,
+      "sha256": "0d1da07049daff93d4a3425425bf81a9e31f2ead39aa16887b581a5bc7d99050"
+    },
+    {
+      "path": "database/migrations/0009_character_retention.sql",
+      "bytes": 3351,
+      "sha256": "c081cca2ba9400abcf25d7af249de7440edd6783789cba487bb6858019ca3515"
+    },
+    {
+      "path": "database/migrations/0010_character_restore.sql",
+      "bytes": 9307,
+      "sha256": "d38866a70276886dd67dbea2be9dd52947f228147c09e6e54c1c91e444b286ba"
+    },
+    {
+      "path": "database/migrations/0011_character_lifecycle.sql",
+      "bytes": 21591,
+      "sha256": "eb957b4f2e4bd759575178a34c44cfae209b6f1f19eff057e1a5110555ecc4b8"
+    },
+    {
+      "path": "database/migrations/0012_operator_security.sql",
+      "bytes": 15654,
+      "sha256": "537ce9fa0d6c8fb28b1bf4e9df3cda7a56b6bb0f98042e188f70ddab044e0c34"
+    },
+    {
+      "path": "database/migrations/0013_module_schema_evolution.sql",
+      "bytes": 38798,
+      "sha256": "976fb2f022d84e2c26651959c31a02a40fc607cf84f72bdf1c8f4207db45ee95"
+    },
+    {
+      "path": "database/migrations/0014_legacy_character_preflight.sql",
+      "bytes": 9112,
+      "sha256": "bb5c1c6d15758fa5ceec2878b792381c98f6f3c07a30cca604b5238e23a203d4"
+    },
+    {
+      "path": "database/migrations/0015_module_migration_approval.sql",
+      "bytes": 10522,
+      "sha256": "29a3deb36540b6f281d9ee17a42b10cb8c97d94876b8db2a3d3a6385b1383c63"
+    },
+    {
+      "path": "database/migrations/0016_atomic_module_migration.sql",
+      "bytes": 19027,
+      "sha256": "65a20dcd9323012cfb86187e5062970bc6179d7f56c53e3d7e167371ada0cbcb"
+    },
+    {
+      "path": "database/migrations/0017_orphan_save_reconciliation.sql",
+      "bytes": 15659,
+      "sha256": "f9033f324bce8907284bd64b0233f393aaa0fea0484e3b7b46e62eb354adc1fa"
+    },
+    {
+      "path": "database/migrations/0018_runtime_liveness.sql",
+      "bytes": 5939,
+      "sha256": "9e09ccd0f5047d01f15c35a540288ebd0ef664ddf7e15f27c1d5ca836e07de45"
+    },
+    {
+      "path": "database/migrations/0019_save_completion.sql",
+      "bytes": 2592,
+      "sha256": "249fe93c41255fa4d32c8433fd1531ea02acd3e8f3029ab60285b4e9a6f1a79a"
+    },
+    {
+      "path": "database/migrations/0020_registration.sql",
+      "bytes": 7797,
+      "sha256": "c1b354fea53426f981cfd1c15c785be6986dec6c6e0c55a9d439ae8be67761ff"
+    },
+    {
+      "path": "database/migrations/0021_character_list.sql",
+      "bytes": 1740,
+      "sha256": "51ae0f06660b5a06e83acbf18a3bd1d0cda436cd9148ffab6eaa78f5058b5c2e"
+    },
+    {
+      "path": "database/migrations/0022_character_document.sql",
+      "bytes": 49190,
+      "sha256": "4fa7ba786ea4921e14e630b829fdc9483ae9eb74330eec2f46caef84ae4714a8"
+    },
+    {
+      "path": "database/migrations/0023_operations_recovery.sql",
+      "bytes": 6402,
+      "sha256": "b78ae16d9b0abd8f83f02bfc3098a7f4fa27c7e5e803993b8af39273247e41b6"
+    },
+    {
+      "path": "database/migrations/0024_retention_baseline.sql",
+      "bytes": 4652,
+      "sha256": "be3be5f2cbc0c82c5756590e589446a7543d5213b77d3f41e5d7380bcafebde5"
+    },
+    {
+      "path": "database/migrations/0025_migration_intent_expiry.sql",
+      "bytes": 11567,
+      "sha256": "7dee067c5f25651e3eb28c6b23db07984d6a2963360a2f2eb17f83dda8a5d5e9"
+    },
+    {
+      "path": "database/migrations/0026_deployment_profile.sql",
+      "bytes": 12642,
+      "sha256": "3ddcd2a5d05da811eb980bae8e88a5fb9a4e37daf0ea26aa1bf3305b665a6ef1"
+    },
+    {
+      "path": "database/migrations/0027_character_slots.sql",
+      "bytes": 13480,
+      "sha256": "9b88597c8a90e3af85f1e3725b8239ef0c3351dcda78bb865df29a92bb7e457a"
+    },
+    {
+      "path": "database/migrations/manifest.json",
+      "bytes": 11216,
+      "sha256": "ebd2aa87d22532cb790bfb5193e8bee652eb15636251402dbac425828b0ce3cd"
+    },
+    {
+      "path": "distribution/PACKAGE_README.md",
+      "bytes": 1204,
+      "sha256": "e6df5836e0f346a79e912a21e51f73e8bc180a9f341f68adcdd48b4b3932e104"
+    },
+    {
+      "path": "distribution/README.md",
+      "bytes": 1703,
+      "sha256": "3628f0d36d16b868e4d097ef5ceed10599efca9ebc41f5325cf48481453c7e10"
+    },
+    {
+      "path": "distribution/store-metadata.json",
+      "bytes": 893,
+      "sha256": "052dbe43ac18ace770ad890eb68f883f270cf89f306b2eb365a95a624d235713"
+    },
+    {
+      "path": "docs/database.md",
+      "bytes": 4083,
+      "sha256": "d09c61f28b5a69b62ac1c18a2b3abb8808b39a6b20f6ff91fb18a83b7772419a"
+    },
+    {
+      "path": "docs/development.md",
+      "bytes": 3173,
+      "sha256": "e326498f1366b8bcb1a77ba296f72b3536fbf8a16cebe219532e3e616afde230"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 2609,
+      "sha256": "97f44cccf6d0aeeb4f97e41ddc5c6d6f5bf2c7bf1d119f92f58a6349e6778fbc"
+    },
+    {
+      "path": "examples/config.bootstrap.example.json",
+      "bytes": 113,
+      "sha256": "71a960078605c54ba10ff32b3b72e6e0bf0c52aa4e964f70c2919f5b036ebc35"
+    },
+    {
+      "path": "examples/config.persistence.example.json",
+      "bytes": 425,
+      "sha256": "09dca7863abffed8a5eca1c4c3dac6b8cacb774b384665cc9e5d6b3de76f8e39"
+    },
+    {
+      "path": "examples/README.md",
+      "bytes": 358,
+      "sha256": "8ae3c0920337268177f4a8d931726e66c4d96b0f85bb7efce76c10fd2b89bf60"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 16726,
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "ops/deploy/provision.py",
+      "bytes": 13454,
+      "sha256": "bc1f87a076aea8cf8106c052c883cd41ce0d9619e69879869750f0b90a1aa988"
+    },
+    {
+      "path": "ops/pg-backup/base_backup.py",
+      "bytes": 2938,
+      "sha256": "0bbb436d7fce4c01b5daa0a7f890ec58d14c54317a44212c6a450315228ef5d9"
+    },
+    {
+      "path": "ops/pg-backup/wal_archive.py",
+      "bytes": 2328,
+      "sha256": "5340f3f7feb1a9183bbb3f78d04291c3c4474abdf6c7808832ef799d982da9d0"
+    },
+    {
+      "path": "project.json",
+      "bytes": 329,
+      "sha256": "195acefba001f5125167d26b2f344decdead73ecd897e1b02d251d43fb450964"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6989,
+      "sha256": "98d1ff94a54924a1e5d3a8f941b281a58d465e00dd69c64a5f3c502b8574ed58"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2233,
+      "sha256": "e4b06a6cc7c1ba2dfaff535c6bad7184fa041fb3612e0d9249335a50bd72eb2c"
+    },
+    {
+      "path": "src/imperium-core/LICENSE_NOTICE.md",
+      "bytes": 317,
+      "sha256": "03732ff2b82f77e9b55c5cb98184ba6672e3fb274a3d21a1409e05b34ad4de11"
+    },
+    {
+      "path": "src/imperium-core/Package.toml",
+      "bytes": 328,
+      "sha256": "63134253a1a093a7427212e9fba564b76633749e15b073ef125f76fae2bb2f02"
+    },
+    {
+      "path": "src/imperium-core/Server/AccountWriter.lua",
+      "bytes": 27747,
+      "sha256": "da015da513a288d6b6d0b61dea01a802d7b8a7aaf7c0f49818b85fb57c425f45"
+    },
+    {
+      "path": "src/imperium-core/Server/Admission.lua",
+      "bytes": 7318,
+      "sha256": "b2b392f638bb895ca9a8557d256821ebabce262355a4d1b9ef111473b4f8d66a"
+    },
+    {
+      "path": "src/imperium-core/Server/CharacterDocument.lua",
+      "bytes": 5669,
+      "sha256": "c870d31700b8b14a3ab52f4fbf2e5dcd85a61a1cc4059b8b6329600a9d8d63cd"
+    },
+    {
+      "path": "src/imperium-core/Server/CharacterLifecycle.lua",
+      "bytes": 7320,
+      "sha256": "45e496efd9d90118e0cf81e0dd68e399a6112af4c49c2da8763dd3ee190b20f8"
+    },
+    {
+      "path": "src/imperium-core/Server/CharacterModuleData.lua",
+      "bytes": 3847,
+      "sha256": "2b432fca41ea4638e314bfe849d637f49104a2caece4ef377303b0456cb7945b"
+    },
+    {
+      "path": "src/imperium-core/Server/CharacterOperations.lua",
+      "bytes": 3368,
+      "sha256": "2b5beba2bc66db8d1d8690048852525eed839e555f760d86a7d8f5accbd25a22"
+    },
+    {
+      "path": "src/imperium-core/Server/CharacterOwnership.lua",
+      "bytes": 6898,
+      "sha256": "5b7126796826b2aa7b8d4a52bbe1de7757fd7734810aeda8444bbde25ef00970"
+    },
+    {
+      "path": "src/imperium-core/Server/Config.lua",
+      "bytes": 4407,
+      "sha256": "6aaa986f07a813e8531fa209c1bc56187f78524ead27b512113071c76a2f33ca"
+    },
+    {
+      "path": "src/imperium-core/Server/Index.lua",
+      "bytes": 14765,
+      "sha256": "82866bf12f1679beb578216216f8621c5c109ca73c9b12c271ad21ad90465517"
+    },
+    {
+      "path": "src/imperium-core/Server/Json.lua",
+      "bytes": 9007,
+      "sha256": "ed969b48d785d1e91a30f88cde3d4f7b38bd07cb183c4d1ccf90181cabb4740a"
+    },
+    {
+      "path": "src/imperium-core/Server/Logger.lua",
+      "bytes": 3551,
+      "sha256": "cfb67c8e1f4e66a0348864330c94dcb8fa1e69c5bc29fa7e55cae8c2640faade"
+    },
+    {
+      "path": "src/imperium-core/Server/ModuleCatalog.lua",
+      "bytes": 215,
+      "sha256": "3fe57ba80361caac5253c7a0564a856b3c8147d3cbee6b3ec79a28db98a3d933"
+    },
+    {
+      "path": "src/imperium-core/Server/ModuleHost.lua",
+      "bytes": 13684,
+      "sha256": "3dad042405546bd916740bb39ce78648daf91b1c2c421342d0862257093061de"
+    },
+    {
+      "path": "src/imperium-core/Server/ModuleMigrationPlan.lua",
+      "bytes": 11072,
+      "sha256": "552689b4dd2a289de3d3fecaf09c26fc289d8d7620f033c3b6f56560216d4572"
+    },
+    {
+      "path": "src/imperium-core/Server/OperatorSecurity.lua",
+      "bytes": 8790,
+      "sha256": "1cd8cbce3560672afc403ac1a35afe62c630f88b8fcff40043c429b703fd7244"
+    },
+    {
+      "path": "src/imperium-core/Server/Persistence.lua",
+      "bytes": 17172,
+      "sha256": "db28b1ac64f67c94c6e81b3d70af084ef57ffd1c2786d31ddae2a69dcf45ee04"
+    },
+    {
+      "path": "src/imperium-core/Server/PersistenceAdapter.lua",
+      "bytes": 8959,
+      "sha256": "a3b0c86dba1d95ab93fd6b280c9b9f44065269dfed61d72c0e555e8247b61d18"
+    },
+    {
+      "path": "src/imperium-core/Server/PersistenceAuthorization.lua",
+      "bytes": 5431,
+      "sha256": "744546fbf8c7979f2a87e28c1dfde13e00d0d83f90a3d97c5d64347a28a1e506"
+    },
+    {
+      "path": "src/imperium-core/Server/PersistenceJournal.lua",
+      "bytes": 5843,
+      "sha256": "c8d2f6ea591923aca3b88adfe92e75644464f6bc5ab2608eedb3de562342f9e5"
+    },
+    {
+      "path": "src/imperium-core/Server/PersistenceReconciliation.lua",
+      "bytes": 8391,
+      "sha256": "7dd361059382e522e9bedf630c2c7a1c303015faa5cc405ae6bf3ad6338e6f21"
+    },
+    {
+      "path": "src/imperium-core/Server/PersistenceRecovery.lua",
+      "bytes": 6408,
+      "sha256": "9fc89be569590bea9ec83be8c250199fa1ac5a99091866632ccecd07e23de28b"
+    },
+    {
+      "path": "src/imperium-core/Server/PlayerIdentity.lua",
+      "bytes": 6372,
+      "sha256": "6f50105572eeb0dc5d8c315a4e3c1bd2527322c026c64cbddc88a7e464826d8c"
+    },
+    {
+      "path": "src/imperium-core/Server/RemoteGateway.lua",
+      "bytes": 7388,
+      "sha256": "7663de480c53cde9a33dab2ca0d87b6e4c660bf2ae0b7ad054d472b8afa244fe"
+    },
+    {
+      "path": "src/imperium-core/Server/RemoteSchema.lua",
+      "bytes": 5358,
+      "sha256": "cded5b5f4971276d8c4e1c81b2f3be69a04b4eef8b84a95474ff51e0bbdd2a57"
+    },
+    {
+      "path": "src/imperium-core/Server/Runtime.lua",
+      "bytes": 6098,
+      "sha256": "abb6f0fafef85a98188e3863dfae568a00510168f13bd1e07a1f2cd8280f0f2d"
+    },
+    {
+      "path": "src/imperium-core/Server/Session.lua",
+      "bytes": 8983,
+      "sha256": "22d2488dda44d03bfe37a7ee40ee3e48ee58fb9fb814d402444aa348192e17ca"
+    },
+    {
+      "path": "tests/fixtures/failure_suite.lua",
+      "bytes": 417,
+      "sha256": "80557eaa38271edebfb31a650ed48610b627dd6a2b1a428f0801dc2bd432b4bb"
+    },
+    {
+      "path": "tests/migrations/test_policy.py",
+      "bytes": 4006,
+      "sha256": "953be068520c70f947c58064f610cfac0a898e96d0b2b0bcd84e9bf6d78bd4d5"
+    },
+    {
+      "path": "tests/module-persistence/Definition.lua",
+      "bytes": 415,
+      "sha256": "c56fa289bddff13415bc01f926714136550c73846dd22c8d0e910c482e77a932"
+    },
+    {
+      "path": "tests/module-schema/Definition.lua",
+      "bytes": 459,
+      "sha256": "500cee0aca57cb430c4fc0e2d313d2ff75937dff217a39a4405688962c26f336"
+    },
+    {
+      "path": "tests/nanos-smoke/Package.toml",
+      "bytes": 353,
+      "sha256": "fa11ab57b930afc798db020285989b718c1fea0cca2c43a6bcaa0bed3fa02e6d"
+    },
+    {
+      "path": "tests/nanos-smoke/Server/Index.lua",
+      "bytes": 965,
+      "sha256": "4464666701c6fc0cd9257cd5ba280ebb645b30570bb60b4bd0da81bef6dcb000"
+    },
+    {
+      "path": "tests/postgres_cases/character_document.py",
+      "bytes": 11698,
+      "sha256": "a7bf2fcade79c733799d573ddfb71d4619d336c9b20f5cac5b6f898a79d65d80"
+    },
+    {
+      "path": "tests/postgres_cases/character_slots.py",
+      "bytes": 8620,
+      "sha256": "eb0ca78cf7665d586a9cc4b48abc56a8d830e526222ca526d6424decd8f7684a"
+    },
+    {
+      "path": "tests/postgres_cases/operations_recovery.py",
+      "bytes": 9653,
+      "sha256": "e774b99306d0ef57e154384693f5b336e4ee96c61c05f27fec550ec316b0bb2f"
+    },
+    {
+      "path": "tests/postgres_cases/orphan_save.py",
+      "bytes": 19768,
+      "sha256": "796faf5386e36232c1b2089bc3116da4816e1af698ef613129a97f12a02c263e"
+    },
+    {
+      "path": "tests/postgres_cases/protection_gates.py",
+      "bytes": 11590,
+      "sha256": "036bc6275a35d8de25ec7da9cd1855a2d430d32c6416b7884ae4e6f91fb4b523"
+    },
+    {
+      "path": "tests/postgres_cases/registration.py",
+      "bytes": 5729,
+      "sha256": "bd4be96629c540a8134826a119719f156bc674c6274c9017b5349095582e5f88"
+    },
+    {
+      "path": "tests/postgres_cases/runtime_liveness.py",
+      "bytes": 12731,
+      "sha256": "2e04239aacb011fb477c5814526a0d22282b315a40d9d57f0610d71f6ee1d266"
+    },
+    {
+      "path": "tests/postgres_cases/save_completion.py",
+      "bytes": 9622,
+      "sha256": "daffc2c2bb3fb29d4c85f40cf1071a2f3c19279fdd16177d126fc98fe6c53762"
+    },
+    {
+      "path": "tests/postgres_smoke.py",
+      "bytes": 5344,
+      "sha256": "93bbd27bab6d14ef74c49f410feabc2238de963a6c77fb189000bfa7d50eac9a"
+    },
+    {
+      "path": "tests/run.lua",
+      "bytes": 3120,
+      "sha256": "dc0d88b65d35bd34747424968c1134d028026845d7845d272e760b5a75d4c724"
+    },
+    {
+      "path": "tests/runner.lua",
+      "bytes": 1235,
+      "sha256": "ef25e3e216a2a8e7503f8cb96e102b62c4c3f60ec1b7f8a8bb520f39c240c3ea"
+    },
+    {
+      "path": "tests/specs/account_writer_spec.lua",
+      "bytes": 15217,
+      "sha256": "25b793c6e321163498188b58feee805cde72b303022cbe462d9e43b04437f721"
+    },
+    {
+      "path": "tests/specs/admission_spec.lua",
+      "bytes": 9048,
+      "sha256": "40f68a6ea6ca179d2cac97d0c1c9b2f3181ff57a1eb031d62fb39945756138d6"
+    },
+    {
+      "path": "tests/specs/authorization_spec.lua",
+      "bytes": 8428,
+      "sha256": "5099ef825545ee12a38191aaa1c028071c9cba2f795767a94f216ac84edbf38b"
+    },
+    {
+      "path": "tests/specs/character_ownership_spec.lua",
+      "bytes": 9879,
+      "sha256": "282c3dea68964b8595ad5f1ad48cef89a8e831b462b37db8e9c2018c32c9803e"
+    },
+    {
+      "path": "tests/specs/cleanup_spec.lua",
+      "bytes": 4910,
+      "sha256": "aa78d810c45941bb4b24740416ea16f3245f7a399794686aae04fdf73a59e3ee"
+    },
+    {
+      "path": "tests/specs/config_spec.lua",
+      "bytes": 8597,
+      "sha256": "5129fed9558475d11d6b2a0ada2a2d0bfdc9d72e7c2799b8c5b92d9cdfd24a68"
+    },
+    {
+      "path": "tests/specs/d5_spec.lua",
+      "bytes": 3934,
+      "sha256": "c23220bf9d96e5f8c3f1bee728b3a9a39c703c32585d1d54d0be96c08173b0bf"
+    },
+    {
+      "path": "tests/specs/document_spec.lua",
+      "bytes": 6513,
+      "sha256": "65360717dfba3babb28007de37f92f372d989c58da7e5b9f5d379db49c458fd9"
+    },
+    {
+      "path": "tests/specs/durable_spec.lua",
+      "bytes": 9473,
+      "sha256": "e7af9d95e35b4ac9950a09d11d97fc0670e34f6f624e7de5408ebf3c615b838c"
+    },
+    {
+      "path": "tests/specs/early_disconnect_spec.lua",
+      "bytes": 7132,
+      "sha256": "ba49820d8909585ab9b101c2f8e62afb135af072ae1a08849df6e9b625ce5ed4"
+    },
+    {
+      "path": "tests/specs/identity_spec.lua",
+      "bytes": 10600,
+      "sha256": "164fae1701d4b88c80301f88670d42245867d1f78a553b88bea997ae07ec743a"
+    },
+    {
+      "path": "tests/specs/legacy_preflight_spec.lua",
+      "bytes": 3435,
+      "sha256": "b67c2cae586af7fbbef2fcc3a5902a860b31a3ff82dcd79b2fff8f439cc14f81"
+    },
+    {
+      "path": "tests/specs/lifecycle_spec.lua",
+      "bytes": 6826,
+      "sha256": "04b7a8e8495447d7610d5d3e3bf397b00aadec7cfc7cc1333204df325cda7341"
+    },
+    {
+      "path": "tests/specs/logger_spec.lua",
+      "bytes": 5718,
+      "sha256": "93b10d0b145067822a4f5a5000e18b5e5bacbe54f16b9784e7f06c4e3dd9a6d1"
+    },
+    {
+      "path": "tests/specs/migration_approval_spec.lua",
+      "bytes": 8646,
+      "sha256": "8ac369d6fe938fa174a55eeda1bea309da870eabb5e5ae45f3042d90bbc2e9c9"
+    },
+    {
+      "path": "tests/specs/module_host_spec.lua",
+      "bytes": 11759,
+      "sha256": "0a1de0cc4434cc565df45ec27a2f670d11d35ac21d48f75995cfb458bef59664"
+    },
+    {
+      "path": "tests/specs/module_persistence_spec.lua",
+      "bytes": 4689,
+      "sha256": "c757d343f36b04b597341be75cb4a87b0802123913f8afe3cda749a4e5ae7413"
+    },
+    {
+      "path": "tests/specs/module_schema_spec.lua",
+      "bytes": 2259,
+      "sha256": "9779c0a12ddff912f4e8e15e3740cd5e331c5c3d7ad02b18a4900e4dcdcbd4d2"
+    },
+    {
+      "path": "tests/specs/ownership_spec.lua",
+      "bytes": 4552,
+      "sha256": "0f86831c2573e71d2ca574465ab3cdc965ddcdc376b2851c2f86f90fc6af5a67"
+    },
+    {
+      "path": "tests/specs/persistence_composition_spec.lua",
+      "bytes": 17698,
+      "sha256": "01b8c5c4165684df4a572d6592d690b12acb64d4f8a6d820d8c14cb2b7715911"
+    },
+    {
+      "path": "tests/specs/persistence_spec.lua",
+      "bytes": 17026,
+      "sha256": "359cf7671ff93fb8df8e36d569248b2bfaae3266feb848ee88fa5f49b0b0a7e4"
+    },
+    {
+      "path": "tests/specs/reconciliation_spec.lua",
+      "bytes": 8481,
+      "sha256": "2929e8b77f685f31fbc466fa1528216215d6a054d9d75979d90588f635cea243"
+    },
+    {
+      "path": "tests/specs/reconnect_spec.lua",
+      "bytes": 4555,
+      "sha256": "f21bf3ccb43157c8d2f281d27422808e7546678248c222a66fa669331683f512"
+    },
+    {
+      "path": "tests/specs/recovery_spec.lua",
+      "bytes": 6589,
+      "sha256": "a7768ede903f0baf565d14c2189b4a3782a89eda50a87cf8b181d7e42e6ce6ee"
+    },
+    {
+      "path": "tests/specs/remediation_spec.lua",
+      "bytes": 4097,
+      "sha256": "41f70da261087968932387e0eb54528832f953e844fc0cd8c0e88447137c3aa5"
+    },
+    {
+      "path": "tests/specs/remote_gateway_spec.lua",
+      "bytes": 16316,
+      "sha256": "4ca2d3e4e1f6e74546679311d1a2f15287f1216c4ce8d1b226c9fd95b21a45b2"
+    },
+    {
+      "path": "tests/specs/runner_spec.lua",
+      "bytes": 2184,
+      "sha256": "5134cb94cd534bb49d8de9c51e3b51519972612fced3d86bce0a535aa950f30e"
+    },
+    {
+      "path": "tests/specs/runtime_spec.lua",
+      "bytes": 6222,
+      "sha256": "fd567ad289dd7b9a166b67a6bf39ee5a262894d30953dd5b3f2b249fe24af3f8"
+    },
+    {
+      "path": "tests/specs/session_spec.lua",
+      "bytes": 6825,
+      "sha256": "cb113f23f77ff6400ef7c6e982e612f1e2f24bf65194a53e8862c77362333ebf"
+    },
+    {
+      "path": "tests/test_release_tools.py",
+      "bytes": 2084,
+      "sha256": "994a7a0c0f99e0dbebf4012350ee601006c836f89d2c2463a02b8c111b1ad8df"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2123,
+      "sha256": "b03e610a776ddbe5c53575973d3cf4b1a89b8f5537e53a512605410be21c5dd6"
+    },
+    {
+      "path": "tools/release.py",
+      "bytes": 5775,
+      "sha256": "4b4f6d4c328a4c4eb85d8d2a826bf72d52a7b3d46f3aad9aeba94dd4b5c3ebfd"
+    },
+    {
+      "path": "tools/test.py",
+      "bytes": 1845,
+      "sha256": "5d5772315c72caf928c6d36998b7d1b130092c61eb8fc4698f7ede17f2ab2178"
+    }
+  ]
+}

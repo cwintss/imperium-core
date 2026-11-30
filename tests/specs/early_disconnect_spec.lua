@@ -1,0 +1,108 @@
+-- SPDX-License-Identifier: MPL-2.0
+-- Native callback signatures are simulated here; these are not real client connections.
+local dir=arg[0]:match("^(.*[/\\])") or "./"
+local Session=assert(loadfile(dir.."../src/imperium-core/Server/Session.lua"))()
+local Runtime=assert(loadfile(dir.."../src/imperium-core/Server/Runtime.lua"))()
+local function player(account) return {GetAccountID=function()return account end} end
+local function bind(service, inventory)
+    local events={}
+    local server={Subscribe=function(name,fn)events[name]=fn end,
+        KickByAccountID=function()error("unsafe kick")end,
+        BanByAccountID=function()error("unsafe ban")end}
+    Session.Bind(service,server,{Subscribe=function(name,fn)events[name]=fn end,
+        GetAll=function()return inventory or {} end})
+    return events
+end
+local function connect(events,account)
+    assert(events.PlayerConnect("TEST_PRIVATE_ADDRESS",account,"TEST_NAME","TEST_STEAM")==nil)
+end
+local function disconnect(events,account)
+    assert(events.PlayerDisconnect("TEST_PRIVATE_ADDRESS",account,"TEST_NAME","TEST_STEAM","TEST_REASON")==nil)
+end
+local function new(epoch)return Session.new(function()return true end,nil,epoch)end
+return function(suite)
+    suite:test("early adapter Connect Disconnect without Spawn never reserves and can reconnect",function()
+        local s=new();local e=bind(s)
+        for i=1,100 do
+            connect(e,"a");disconnect(e,"a")
+            local d=s.View.GetDiagnostics()
+            assert(d.tracked==0 and d.reserved_accounts==0 and d.exact_destroy_cleanups==0)
+            assert(d.disconnect_notifications==i and s.DecideConnection("a")=="DEFER")
+        end
+        local p=player("a");connect(e,"a");e.Spawn(p);e.Ready(p)
+        local d=s.View.GetDiagnostics();assert(d.tracked==1 and d.conflicts==0 and d.reserved_accounts==1)
+        e.Destroy(p);disconnect(e,"a");assert(s.View.GetDiagnostics().reserved_accounts==0)
+    end)
+    suite:test("early adapter post Spawn no Ready Disconnect retains unproven reservation",function()
+        local s=new();local e=bind(s);local owner=player("a")
+        connect(e,"a");e.Spawn(owner);local id=s.Spawn(owner,"a")
+        disconnect(e,"a");local d=s.View.GetDiagnostics()
+        assert(d.tracked==1 and d.reserved_accounts==1 and d.exact_destroy_cleanups==0)
+        assert(not s.View.Get(id).client_ready and s.DecideConnection("a")=="REJECT")
+        local second=player("a");connect(e,"a");e.Spawn(second);e.Ready(second)
+        local other=s.Spawn(second,"a");assert(s.View.Get(other).conflict and not s.View.Get(other).client_ready)
+        e.Destroy(owner);assert(s.View.GetDiagnostics().unowned_reserved_accounts==1)
+        assert(s.DecideConnection("a")=="REJECT");e.Destroy(second)
+        assert(s.View.GetDiagnostics().tracked==0 and s.DecideConnection("a")=="DEFER")
+    end)
+    suite:test("early duplicate Connect Disconnect cannot release a ready first owner",function()
+        local s=new();local e=bind(s);local owner=player("a")
+        connect(e,"a");e.Spawn(owner);e.Ready(owner);local id=s.Spawn(owner,"a")
+        connect(e,"a");disconnect(e,"a") -- no second Player was ever created
+        local d=s.View.GetDiagnostics()
+        assert(d.tracked==1 and d.reserved_accounts==1 and d.exact_destroy_cleanups==0)
+        assert(s.View.Get(id).client_ready and s.DecideConnection("a")=="REJECT")
+    end)
+    suite:test("early delayed account Disconnect and unknown Destroy preserve a new connection",function()
+        local s=new();local e=bind(s)
+        connect(e,"a");disconnect(e,"a")
+        local current=player("a");connect(e,"a");e.Spawn(current);e.Ready(current)
+        local id=s.Spawn(current,"a");disconnect(e,"a");e.Destroy(player("a"))
+        local d=s.View.GetDiagnostics()
+        assert(d.tracked==1 and d.reserved_accounts==1 and d.exact_destroy_cleanups==0)
+        assert(d.unmatched_destroy_notifications==1 and s.View.Get(id).client_ready)
+    end)
+    suite:test("early normal and pre Ready exact Destroy cleanup survives rapid reconnect",function()
+        local s=new();local e=bind(s);local old=player("a")
+        connect(e,"a");e.Spawn(old);e.Ready(old);e.Destroy(old);disconnect(e,"a")
+        local current=player("a");connect(e,"a");e.Spawn(current)
+        local id=s.Spawn(current,"a");e.Destroy(old);disconnect(e,"a")
+        assert(s.View.Get(id) and not s.View.Get(id).client_ready)
+        e.Destroy(current);disconnect(e,"a")
+        local d=s.View.GetDiagnostics()
+        assert(d.tracked==0 and d.reserved_accounts==0 and d.exact_destroy_cleanups==2)
+        assert(d.disconnect_notifications==3 and d.unmatched_destroy_notifications==1)
+    end)
+    suite:test("early failed Runtime keeps callback sessions unavailable and safe states closed",function()
+        local runtime=Runtime.new({createLogger=function()return {Info=function()return true end,Error=function()return true end}end,
+            loadConfig=function()return nil,"CONFIG_MISSING"end})
+        assert(not runtime.Start());local facade=runtime.GetFacade()
+        assert(facade.GetState()=="FAILED" and facade.GetAdmission()=="CLOSED" and facade.GetPersistenceState()=="NOT_CONFIGURED")
+        local s=Session.new(function()return facade.GetState()=="RUNNING"end);local e=bind(s)
+        connect(e,"a");disconnect(e,"a");local p=player("a");e.Spawn(p);e.Ready(p);e.Destroy(p)
+        local d,code=s.View.GetDiagnostics();assert(d==nil and code=="SESSION_UNAVAILABLE")
+        local decision,reason=s.DecideConnection("a");assert(decision=="REJECT" and reason=="SESSION_UNAVAILABLE")
+        assert(facade.GetState()=="FAILED" and facade.GetAdmission()=="CLOSED")
+    end)
+    suite:test("early unload old callbacks cannot clear reloaded unknown ownership",function()
+        local s=new(101);local e=bind(s);local pending=player("a")
+        connect(e,"a");e.Spawn(pending);disconnect(e,"a")
+        local oldGet=s.View.GetDiagnostics;s.Unload();assert(oldGet()==nil)
+        local fresh=new(102);local current=bind(fresh,{pending})
+        e.Destroy(pending);disconnect(e,"a") -- callbacks from the retired Lua lifetime
+        local d=fresh.View.GetDiagnostics()
+        assert(d.tracked==1 and d.conflicts==1 and d.reserved_accounts==1 and d.exact_destroy_cleanups==0)
+        current.Ready(pending);local id=fresh.Spawn(pending,"a")
+        assert(fresh.View.Get(id).conflict and not fresh.View.Get(id).client_ready)
+        current.Destroy(pending);assert(fresh.View.GetDiagnostics().reserved_accounts==0)
+    end)
+    suite:test("early ambiguous Disconnect never cleans either of two pre Ready accounts",function()
+        local s=new();local e=bind(s);local a,b=player("a"),player("b")
+        connect(e,"a");e.Spawn(a);connect(e,"b");e.Spawn(b)
+        local first,second=s.Spawn(a,"a"),s.Spawn(b,"b")
+        disconnect(e,"a");disconnect(e,"unknown")
+        local d=s.View.GetDiagnostics();assert(d.tracked==2 and d.reserved_accounts==2 and d.exact_destroy_cleanups==0)
+        assert(s.View.Get(first) and s.View.Get(second));e.Destroy(a)
+        assert(s.View.Get(second) and s.DecideConnection("b")=="REJECT")
+    end)
+end

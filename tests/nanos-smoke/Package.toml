@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+[meta]
+title = "IMPERIUM CORE smoke test"
+author = "IMPERIUM CORE contributors"
+version = "0.1.0-alpha.1"
+[script]
+force_no_map_package = false
+auto_cleanup = true
+load_level_entities = false
+compatibility_version = "1.170"
+packages_requirements = ["imperium-core"]
+assets_requirements = []
+compatible_game_modes = []

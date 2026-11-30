@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Preserve the official license text, including its original trailing space.
+LICENSE text eol=lf whitespace=-blank-at-eol
+*.sql text eol=lf
