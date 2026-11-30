@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('provision',ROOT/'ops/deploy/provision.py')
@@ -13,6 +14,16 @@ provision=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(provision)
 
 class InstallBoundaries(unittest.TestCase):
+    def test_release_manifest_order_is_platform_independent(self):
+        spec=importlib.util.spec_from_file_location('release',ROOT/'tools/release.py')
+        release=importlib.util.module_from_spec(spec);spec.loader.exec_module(release)
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d)
+            (base/'a.txt').write_text('lowercase')
+            (base/'B.txt').write_text('uppercase')
+            with patch.object(release,'ROOT',base):
+                self.assertEqual(list(release.files()),['B.txt','a.txt'])
+
     def test_existing_config_is_preserved_before_creating_install(self):
         with tempfile.TemporaryDirectory() as d:
             base=Path(d); server=base/'package/Server';server.mkdir(parents=True)

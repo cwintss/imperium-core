@@ -19,7 +19,7 @@ def files():
         if '.git' in path.relative_to(ROOT).parts: continue
         if path.is_symlink(): raise ValueError('Symlinks are not release files: '+rel)
         if path.is_file() and rel not in META: result[rel]=path
-    return result
+    return dict(sorted(result.items()))
 def scan(entries):
     # Conservative local patterns, plus manual review. Not a security certification.
     rules={

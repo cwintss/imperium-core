@@ -8,7 +8,7 @@ No third-party source library or runtime binary is vendored. Reviewed Lua/SQL/Py
 | PostgreSQL 17 / libpq | [PostgreSQL License](https://www.postgresql.org/about/licence/) | No |
 | Python / standard library | [PSF License 2 and included component notices](https://docs.python.org/3/license.html) | No |
 | Nanos World / Steam runtime | Official distributor's vendor terms; not MPL | No |
-| actions/checkout, CI only | [MIT](https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE) | Referenced at pinned commit |
+| actions/checkout v7.0.1, CI only | [MIT](https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/LICENSE) | Referenced at pinned commit |
 
 Install external programs independently under their own terms. Redistributing their sources or binaries requires their notices/licenses. CI obtains Lua from the runner distribution's package manager; it is not vendored in this framework.
 

@@ -37,7 +37,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "bytes": 605,
-      "sha256": "33345552b3c72f41dddfbc37d0e3d8508d248e5c7da10f25a6289f397ce0cc39"
+      "sha256": "4e8f463812d96d1cdaa47dedf2038d5c5366b7bfdf9706dacdc0b7579e2f2ba4"
     },
     {
       "path": ".gitignore",
@@ -58,6 +58,26 @@
       "path": "CONTRIBUTING.md",
       "bytes": 1277,
       "sha256": "964b75b5cd91d8df946429e299944401e1ed65d754833ce8478ab072426dc60c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 16726,
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6989,
+      "sha256": "98d1ff94a54924a1e5d3a8f941b281a58d465e00dd69c64a5f3c502b8574ed58"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2233,
+      "sha256": "e4b06a6cc7c1ba2dfaff535c6bad7184fa041fb3612e0d9249335a50bd72eb2c"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2130,
+      "sha256": "9a0c2f076de138a31eafcae21d43ebe74f9d4837db25b683d46325649899ea3e"
     },
     {
       "path": "database/catalog.sql",
@@ -246,8 +266,13 @@
     },
     {
       "path": "docs/validation.md",
-      "bytes": 2609,
-      "sha256": "97f44cccf6d0aeeb4f97e41ddc5c6d6f5bf2c7bf1d119f92f58a6349e6778fbc"
+      "bytes": 2868,
+      "sha256": "840d2778f7933444058f5b71ec36ac9e8d2ad4cc8f61d57d481cc2c721b613aa"
+    },
+    {
+      "path": "examples/README.md",
+      "bytes": 358,
+      "sha256": "8ae3c0920337268177f4a8d931726e66c4d96b0f85bb7efce76c10fd2b89bf60"
     },
     {
       "path": "examples/config.bootstrap.example.json",
@@ -258,16 +283,6 @@
       "path": "examples/config.persistence.example.json",
       "bytes": 425,
       "sha256": "09dca7863abffed8a5eca1c4c3dac6b8cacb774b384665cc9e5d6b3de76f8e39"
-    },
-    {
-      "path": "examples/README.md",
-      "bytes": 358,
-      "sha256": "8ae3c0920337268177f4a8d931726e66c4d96b0f85bb7efce76c10fd2b89bf60"
-    },
-    {
-      "path": "LICENSE",
-      "bytes": 16726,
-      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
     },
     {
       "path": "ops/deploy/provision.py",
@@ -288,16 +303,6 @@
       "path": "project.json",
       "bytes": 329,
       "sha256": "195acefba001f5125167d26b2f344decdead73ecd897e1b02d251d43fb450964"
-    },
-    {
-      "path": "README.md",
-      "bytes": 6989,
-      "sha256": "98d1ff94a54924a1e5d3a8f941b281a58d465e00dd69c64a5f3c502b8574ed58"
-    },
-    {
-      "path": "SECURITY.md",
-      "bytes": 2233,
-      "sha256": "e4b06a6cc7c1ba2dfaff535c6bad7184fa041fb3612e0d9249335a50bd72eb2c"
     },
     {
       "path": "src/imperium-core/LICENSE_NOTICE.md",
@@ -671,18 +676,13 @@
     },
     {
       "path": "tests/test_release_tools.py",
-      "bytes": 2084,
-      "sha256": "994a7a0c0f99e0dbebf4012350ee601006c836f89d2c2463a02b8c111b1ad8df"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 2123,
-      "sha256": "b03e610a776ddbe5c53575973d3cf4b1a89b8f5537e53a512605410be21c5dd6"
+      "bytes": 2660,
+      "sha256": "c4bf84bcc09e9f5cafb6156b215b2613b6612d890ce653e8565689eddadc77f2"
     },
     {
       "path": "tools/release.py",
-      "bytes": 5775,
-      "sha256": "4b4f6d4c328a4c4eb85d8d2a826bf72d52a7b3d46f3aad9aeba94dd4b5c3ebfd"
+      "bytes": 5797,
+      "sha256": "ff7c6d7030e7bf4600d64fff79184233483b80bb8de457534af731beb56c6331"
     },
     {
       "path": "tools/test.py",
