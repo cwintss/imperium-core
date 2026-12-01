@@ -2,6 +2,8 @@
 
 A free and open-source modular roleplay framework for Nanos World, licensed under the Mozilla Public License 2.0.
 
+https://nanos-world.com/store/packages/imperium-core
+
 **0.1.0-alpha.1 — experimental, fresh installations only.** APIs and database formats may change. Production readiness, player capacity and performance guarantees have not been established.
 
 Nanos World is under development and is not in its final form. [Official Nanos World community](https://discord.nanos-world.com/).
